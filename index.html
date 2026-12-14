@@ -9,17 +9,19 @@ button{font-size:20px;font-weight:700;padding:16px 22px;border:0;border-radius:1
 button.on{background:#1677ff;color:#fff}
 </style></head><body>
 <video id="v" src="video.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
-<div id="bar"><button id="b1" class="on">视频1</button><button id="b2">视频2</button><button id="bo">横屏铺满</button></div>
+<div id="bar"><button id="b1" class="on">视频1</button><button id="b2">视频2</button><button id="bo">横屏铺满</button><button id="bh">隐藏按钮</button></div>
 <script>
-const v=document.getElementById('v'),bar=document.getElementById('bar');let timer;
-function show(){bar.classList.remove('hide');clearTimeout(timer);timer=setTimeout(()=>bar.classList.add('hide'),4000)}
+const v=document.getElementById('v'),bar=document.getElementById('bar');
+function show(){bar.classList.remove('hide')}
+function hide(){bar.classList.add('hide')}
 function play(){v.muted=true;v.play().catch(()=>{})}
-function setVideo(n){v.src=n===1?'video.mp4':'video2.mp4';document.getElementById('b1').classList.toggle('on',n===1);document.getElementById('b2').classList.toggle('on',n===2);v.load();play();show()}
+function setVideo(n){v.src=n===1?'video.mp4':'video2.mp4';document.getElementById('b1').classList.toggle('on',n===1);document.getElementById('b2').classList.toggle('on',n===2);v.load();play()}
 document.getElementById('b1').onclick=e=>{e.stopPropagation();setVideo(1)};
 document.getElementById('b2').onclick=e=>{e.stopPropagation();setVideo(2)};
 const bo=document.getElementById('bo');
-bo.onclick=e=>{e.stopPropagation();const p=document.body.classList.toggle('portrait');bo.textContent=p?'竖屏铺满':'横屏铺满';bo.classList.toggle('on',p);play();show()};
+bo.onclick=e=>{e.stopPropagation();const p=document.body.classList.toggle('portrait');bo.textContent=p?'竖屏铺满':'横屏铺满';bo.classList.toggle('on',p);play()};
+document.getElementById('bh').onclick=e=>{e.stopPropagation();hide()};
 document.addEventListener('click',()=>{show();play();if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)play()});
-play();show();
+play();
 </script></body></html>
