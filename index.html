@@ -1,4 +1,11 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>循环播放</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="循环播放">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:-apple-system,sans-serif}
 video{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:100vw;height:100dvh;object-fit:cover}
@@ -21,7 +28,8 @@ document.getElementById('b2').onclick=e=>{e.stopPropagation();setVideo(2)};
 const bo=document.getElementById('bo');
 bo.onclick=e=>{e.stopPropagation();const p=document.body.classList.toggle('portrait');bo.textContent=p?'竖屏铺满':'横屏铺满';bo.classList.toggle('on',p);play()};
 document.getElementById('bh').onclick=e=>{e.stopPropagation();hide()};
-document.addEventListener('click',()=>{show();play();if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})});
+function fs(){try{if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()})}else if(v.webkitEnterFullscreen){v.webkitEnterFullscreen()}}catch(e){}}
+document.addEventListener('click',()=>{show();play();fs()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)play()});
 play();
 </script></body></html>
